@@ -1,0 +1,71 @@
+-- Question 2:
+SELECT * FROM tbl_department;
+
+-- Question 3:
+SELECT department_id FROM tbl_department
+WHERE department_name LIKE 'Sales';
+
+-- Question 4:
+SELECT * FROM tbl_account
+ORDER BY length(fullname) 
+DESC
+LIMIT 1;
+
+-- Question 5:
+SELECT * FROM tbl_account account1
+WHERE length(account1.fullname) = (
+	SELECT length(account2.fullname) FROM tbl_account account2
+	ORDER BY length(account2.fullname)
+	DESC
+    LIMIT 1
+) AND account1.department_id = 3;
+
+-- Question 6:
+SELECT * FROM tbl_group
+WHERE create_date < 2019-12-20;
+
+-- Question 7:
+SELECT * FROM tbl_answer;
+INSERT INTO tbl_answer(content, question_id, is_correct)
+VALUES ('Operating System', 21, 1);
+SELECT COUNT(answer_id), question_id FROM tbl_answer
+GROUP BY question_id
+HAVING COUNT(answer_id) >= 4;
+
+-- Question 8:
+SELECT * FROM tbl_exam
+WHERE duration >= '01:00:00' AND create_date < '2019-12-20';
+
+-- Question 9:
+SELECT * FROM tbl_group
+ORDER BY create_date
+DESC
+LIMIT 5;
+
+-- Question 10:
+SELECT COUNT(account_id) as TONG_SO_NHAN_VIEN FROM tbl_account
+WHERE department_id = 2
+GROUP BY department_id;
+
+-- Question 11:
+SELECT * FROM tbl_account
+WHERE fullname LIKE 'D%o';
+
+-- Question 12:
+DELETE FROM tbl_exam
+WHERE create_date < '2019-12-20';
+
+-- Question 13:
+DELETE FROM tbl_question
+WHERE content LIKE 'câu hỏi%';
+
+-- Question 14:
+UPDATE tbl_account
+SET fullname = "Nguyen Ba Loc",
+	email = "loc.nguyenba@vti.com.vn"
+WHERE account_id = 5;
+
+-- Question 15:
+UPDATE tbl_group_account
+SET group_id = 5
+WHERE account_id = 4;
